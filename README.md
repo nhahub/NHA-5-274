@@ -29,11 +29,13 @@ Size: 1,000,000 rows and 22 columns (134.4 MB). The raw file is not stored in th
 |---|---|---|
 | Planning and requirements | 16 Oct 2026 | Documents uploaded (roles being finalized) |
 | System analysis and design | 6 Nov 2026 | Documents uploaded |
-| Implementation | 30 Nov 2026 | Python cleaning and SQL database completed; dashboards next |
-| Testing, reports, and final presentation | 4 Dec 2026 | Not started |
+| Implementation | 30 Nov 2026 | Python cleaning and SQL database completed; dashboards next | Documents uploaded |
+| Testing, reports, and final presentation | 4 Dec 2026 | Documents uploaded |
 
 ## Team
-- Ahmed Ragab Ali Mohammed Aboelanen (Project Leader)
-- Shahad Tarek Mohammed Sharaf
-- Dalia Mohamed Gouda Al_Sayed
-- Mohamed Kamal Said Abdelrehim Kamal
+The project started with six members. Four members withdrew during the project, and the lecturer was informed.
+
+| Member | Contribution |
+|---|---|
+| Ahmed Ragab Ali Mohammed Aboelanen (Project Leader) | Planning, requirements, and design documents; data quality assessment; Python cleaning and exploratory analysis; SQL Server database (star schema, loading, queries, views); validation metrics; GitHub repository; presentation |
+| Shahad Tarek Mohammed Sharaf | Power BI dashboard: data model, DAX measures, and report pages |
