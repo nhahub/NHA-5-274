@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project Infographic</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf3; font-family: "Segoe UI", Arial, sans-serif; }
+  #slide { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: linear-gradient(160deg, #f7f9fc 0%, #eaf0f8 100%); color: #1b2a41; }
+  .abs { position: absolute; }
+  #head { left: 0; top: 0; width: 1920px; height: 90px; background: linear-gradient(90deg, #0b2f5b 0%, #1f4e79 55%, #5b3fa0 100%); color: #fff; display: flex; align-items: center; padding: 0 40px; justify-content: space-between; }
+  #brand .d { font-size: 38px; font-weight: 800; letter-spacing: 3px; line-height: 38px; border-bottom: 4px solid #1cb5c9; display: inline-block; padding-bottom: 2px; }
+  #brand .s { font-size: 15px; margin-top: 4px; opacity: .95; }
+  #brand .t { font-size: 15px; font-weight: 700; color: #7fe3f0; }
+  #title { text-align: right; }
+  #title .h { font-size: 44px; font-weight: 800; line-height: 46px; }
+  #title .p { font-size: 17px; opacity: .92; margin-top: 2px; }
+  .card { position: absolute; background: #fff; border-radius: 20px; box-shadow: 0 8px 22px rgba(20, 50, 90, .16); overflow: hidden; }
+  .card .bar { height: 10px; }
+  .card .in { padding: 14px 20px; }
+  .card .top { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+  .ico { width: 58px; height: 58px; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #fff; flex: none; }
+  .ico svg { width: 34px; height: 34px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .num { font-size: 15px; font-weight: 700; color: #7a8aa3; letter-spacing: 1px; }
+  .ttl { font-size: 26px; font-weight: 800; line-height: 28px; }
+  ul { margin: 6px 0 0; padding: 0; list-style: none; }
+  li { font-size: 20px; line-height: 26px; padding-left: 20px; position: relative; margin-bottom: 7px; }
+  li:before { content: ""; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+  .arrow { position: absolute; width: 44px; height: 44px; }
+  .arrow svg { width: 44px; height: 44px; stroke: #7a8aa3; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .panel { position: absolute; background: #fff; border-radius: 20px; box-shadow: 0 8px 22px rgba(20, 50, 90, .16); padding: 16px 22px; }
+  .ph { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .ph .ico { width: 46px; height: 46px; border-radius: 13px; }
+  .ph .ico svg { width: 28px; height: 28px; }
+  .ph .ttl { font-size: 24px; }
+  .node { position: absolute; border-radius: 16px; color: #fff; padding: 10px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 5px 14px rgba(20, 50, 90, .22); }
+  .node b { font-size: 19px; line-height: 22px; }
+  .node span { font-size: 14px; opacity: .92; margin-top: 3px; line-height: 17px; }
+  .node svg { width: 28px; height: 28px; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 4px; }
+  .badge { display: inline-block; padding: 7px 16px; margin: 0 8px 8px 0; border-radius: 22px; font-size: 20px; font-weight: 700; color: #fff; }
+  .valbar { position: absolute; border: 2.5px dashed #2e9d6a; border-radius: 14px; background: #eefaf3; color: #1d6e49; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; }
+  .step { position: absolute; height: 86px; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 40px 0 46px; clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%, 34px 50%); }
+  .step:first-child { clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%); }
+  .step b { font-size: 21px; line-height: 24px; }
+  .step span { font-size: 15px; opacity: .93; margin-top: 2px; }
+  .out { position: absolute; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 600; line-height: 22px; }
+  .out svg { width: 30px; height: 30px; stroke: #2e9d6a; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  #notice { left: 0; top: 1046px; width: 1920px; text-align: center; }
+  #notice span { display: inline-block; background: #f08a24; color: #fff; font-size: 17px; font-weight: 700; padding: 5px 22px; border-radius: 16px; }
+</style>
+</head>
+<body>
+<div id="slide"></div>
+<script>
+// ---- Edit these lines if needed -------------------------------------------
+var TRACK = "Professional Data Analyst";
+var VALIDATION_LINE = "Cross-tool validation: 12 metrics compared (Python and SQL match 12 of 12)";
+// ---------------------------------------------------------------------------
+var C = { blue: "#1f4e79", purple: "#6a4fb3", cyan: "#1597aa", orange: "#e8801a", green: "#2e9d6a", navy: "#0b2f5b" };
+var I = {
+  dash: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>',
+  warn: '<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+  layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  flow: '<circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12H12M12 12l4.8-4.5M12 12l4.8 4.5"/>',
+  code: '<path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+  db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
+};
+function svg(name) { return '<svg viewBox="0 0 24 24">' + I[name] + '</svg>'; }
+var out = '';
+function add(h) { out += h; }
+
+add('<div id="head" class="abs"><div id="brand"><div class="d">DEPI</div><div class="s">Digital Egypt Pioneers Initiative</div><div class="t">Track: ' + TRACK + '</div></div>' +
+    '<div id="title"><div class="h">Global Health Insights</div><div class="p">An end-to-end analytics pipeline for global health statistics: Python, SQL Server, and Power BI</div></div></div>');
+
+var cards = [
+  { n: "1", t: "Project Overview", c: C.blue, i: "globe", k: ["Global health statistics (Kaggle)", "1,000,000 records, 22 columns", "20 countries, 20 diseases", "Years 2000 to 2024"] },
+  { n: "2", t: "Business Problem", c: C.orange, i: "warn", k: ["One large flat table", "Hard to explore", "Quality not assessed", "Figures may not match across tools"] },
+  { n: "3", t: "Solution", c: C.purple, i: "bulb", k: ["Assess and clean the data", "SQL Server star schema", "Interactive Power BI dashboard", "Cross-tool validation"] },
+  { n: "4", t: "Core Features", c: C.cyan, i: "layers", k: ["Data quality assessment", "1 fact + 8 dimension tables", "Power BI: 7 pages", "12 validation metrics"] },
+  { n: "5", t: "Key Insight", c: C.green, i: "search", k: ["Data appears synthetic", "Evenly spread values", "Correlations close to 0", "Focus on methodology"] }
+];
+var x0 = 32, cw = 336, gap = 44, y1 = 110, ch = 324;
+cards.forEach(function (d, i) {
+  var x = x0 + i * (cw + gap);
+  add('<div class="card" style="left:' + x + 'px;top:' + y1 + 'px;width:' + cw + 'px;height:' + ch + 'px;--c:' + d.c + ';"><div class="bar" style="background:' + d.c + '"></div><div class="in">' +
+      '<div class="top"><div class="ico" style="background:' + d.c + '">' + svg(d.i) + '</div><div><div class="num">STEP ' + d.n + '</div><div class="ttl" style="color:' + d.c + '">' + d.t + '</div></div></div><ul>' +
+      d.k.map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ul></div></div>');
+  if (i < cards.length - 1) {
+    add('<div class="arrow" style="left:' + (x + cw) + 'px;top:' + (y1 + ch / 2 - 22) + 'px"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>');
+  }
+});
+
+var y2 = 446, h2 = 336;
+add('<div class="panel" style="left:32px;top:' + y2 + 'px;width:1184px;height:' + h2 + 'px"><div class="ph"><div class="ico" style="background:' + C.navy + '">' + svg('flow') + '</div><div class="ttl" style="color:' + C.navy + '">Architecture</div></div></div>');
+function node(x, y, w, h, color, icon, title, sub) {
+  add('<div class="node" style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px;background:' + color + '">' + (icon ? svg(icon) : '') + '<b>' + title + '</b><span>' + sub + '</span></div>');
+}
+function arrow(x, y) { add('<div class="arrow" style="left:' + x + 'px;top:' + y + 'px;width:36px;height:36px"><svg style="width:36px;height:36px" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>'); }
+var ny = y2 + 78, nh = 160;
+node(52, ny, 190, nh, C.blue, 'globe', 'Kaggle CSV', '1,000,000 rows');
+arrow(246, ny + 62);
+node(286, ny, 190, nh, C.purple, 'code', 'Python', 'inspect, clean, derive');
+arrow(480, ny + 62);
+node(520, ny, 190, nh, C.cyan, 'file', 'Cleaned data', '24 columns');
+arrow(714, ny + 62);
+node(754, ny, 200, nh, C.navy, 'db', 'SQL Server', 'staging + star schema + views');
+arrow(958, ny + 62);
+node(1000, ny - 2, 196, 164, C.orange, 'dash', 'Power BI', '7-page dashboard');
+add('<div class="valbar" style="left:52px;top:' + (y2 + 258) + 'px;width:1144px;height:56px">' + VALIDATION_LINE + '</div>');
+
+var groups = [
+  ["Data preparation", [["Python", C.blue], ["pandas", C.purple], ["NumPy", C.cyan], ["Matplotlib", C.green], ["Spyder", C.navy]]],
+  ["Database", [["SQL Server", C.blue], ["SSMS", C.purple]]],
+  ["Dashboards and delivery", [["Power BI", C.orange], ["DAX", C.cyan], ["GitHub", C.navy]]]
+];
+add('<div class="panel" style="left:1244px;top:' + y2 + 'px;width:644px;height:' + h2 + 'px"><div class="ph"><div class="ico" style="background:' + C.purple + '">' + svg('code') + '</div><div class="ttl" style="color:' + C.purple + '">Technology Stack</div></div>' +
+    groups.map(function (g) {
+      return '<div style="margin-top:10px"><div style="font-size:15px;font-weight:700;color:#7a8aa3;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">' + g[0] + '</div>' +
+        g[1].map(function (b) { return '<span class="badge" style="background:' + b[1] + '">' + b[0] + '</span>'; }).join('') + '</div>';
+    }).join('') + '</div>');
+
+var y3 = 800, steps = [
+  ["Planning and Requirements", "plan, roles, risks, KPIs", C.blue],
+  ["Analysis and Design", "6 Nov 2026", C.purple],
+  ["Implementation", "30 Nov 2026", C.cyan],
+  ["Testing and Validation", "12 validation metrics", C.green],
+  ["Final Presentation and Reports", "4 Dec 2026", C.orange]
+];
+var sw = 388, sstep = 366;
+steps.forEach(function (s, i) {
+  add('<div class="step" style="left:' + (32 + i * sstep) + 'px;top:' + y3 + 'px;width:' + sw + 'px;background:' + s[2] + '"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>');
+});
+
+var y4 = 904;
+add('<div class="panel" style="left:32px;top:' + y4 + 'px;width:1856px;height:126px"></div>');
+add('<div class="abs" style="left:56px;top:' + (y4 + 14) + 'px;font-size:24px;font-weight:800;color:' + C.green + '">Project Outcomes</div>');
+var outs = ["Cleaned dataset (24 columns)", "SQL Server database and views", "Power BI dashboard (7 pages)", "Validation table (12 metrics)", "Documentation and GitHub repository", "Final presentation and infographic"];
+var tick = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>';
+outs.forEach(function (o, i) {
+  var col = i % 3, row = Math.floor(i / 3);
+  add('<div class="out" style="left:' + (56 + col * 450) + 'px;top:' + (y4 + 54 + row * 38) + 'px;width:435px">' + tick + '<span>' + o + '</span></div>');
+});
+add('<div class="abs" style="left:1420px;top:' + (y4 + 10) + 'px;width:450px;border-left:3px solid #e1e8f2;padding-left:22px"><div style="font-size:21px;font-weight:800;color:' + C.navy + '">Team</div>' +
+    '<div style="font-size:17px;font-weight:700;margin-top:3px">Ahmed Ragab Ali Mohammed Aboelanen</div><div style="font-size:14px;color:#5b6b85;line-height:16px">Project Leader: data, SQL, validation</div>' +
+    '<div style="font-size:17px;font-weight:700;margin-top:5px">Shahad Tarek Mohammed Sharaf</div><div style="font-size:14px;color:#5b6b85;line-height:16px">Power BI dashboard</div></div>');
+add('<div id="notice" class="abs"><span>Synthetic dataset: for methodology demonstration</span></div>');
+
+document.getElementById('slide').innerHTML = out;
+</script>
+</body>
+</html>
